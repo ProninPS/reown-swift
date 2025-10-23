@@ -52,13 +52,22 @@ public enum W3MJSONRPC: Codable {
         type: String,
         options: WatchAssetOptions
     )
-    
-    var rawValues: (method: String, params: [String: Any]) {
+
+    var rawValues: (method: String, params: AnyCodable) {
         let json = try! JSONEncoder().encode(self)
         let dictionary = try! JSONSerialization.jsonObject(with: json) as! [String: [String: Any]]
         
         let method = dictionary.keys.first!
-        let params = dictionary[method]!
+
+        let params: AnyCodable
+        switch self {
+        case .eth_sendTransaction, .eth_signTransaction:
+            var rawParams = dictionary[method]!
+            rawParams.removeValue(forKey: "chainId")
+            params = AnyCodable(any: [rawParams])
+        default: 
+            params = AnyCodable(any: dictionary[method]!)
+        }
         return (method, params)
     }
 }

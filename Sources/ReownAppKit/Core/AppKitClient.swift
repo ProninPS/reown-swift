@@ -161,7 +161,7 @@ public class AppKitClient {
                     params: .init(
                         topic: session.topic,
                         method: request.rawValues.method,
-                        params: AnyCodable(any: [message, address]),
+                        params: request.rawValues.params,
                         chainId: blockchain
                     )
                 )
@@ -170,7 +170,7 @@ public class AppKitClient {
                     params: .init(
                         topic: session.topic,
                         method: request.rawValues.method,
-                        params: AnyCodable(any: request.rawValues.params),
+                        params: request.rawValues.params,
                         chainId: blockchain
                     )
                 )
