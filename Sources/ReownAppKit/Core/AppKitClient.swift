@@ -312,16 +312,17 @@ public class AppKitClient {
         store.selectedChain = chain
     }
     
-    public func launchCurrentWallet() {
+        public func launchCurrentWallet() -> Bool {
         guard
             let session = store.session,
             let urlString = session.peer.redirect?.native ?? session.peer.redirect?.universal,
             let url = URL(string: urlString)
-        else { return }
+        else { return false }
         
         DispatchQueue.main.async {
             UIApplication.shared.open(url, completionHandler: nil)
         }
+        return true
     }
     
     @discardableResult
